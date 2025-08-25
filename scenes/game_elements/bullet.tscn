@@ -1,0 +1,43 @@
+[gd_scene load_steps=6 format=3 uid="uid://b0yrcmiwq0elt"]
+
+[ext_resource type="Script" uid="uid://yv2poin0cmp0" path="res://scripts/bullet.gd" id="1_mkf8s"]
+[ext_resource type="Texture2D" uid="uid://c3u6p33pg6tbe" path="res://assets/Pistol/bullet.png" id="2_y25gk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l5glv"]
+size = Vector2(7.65273, 0.567072)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eoqba"]
+atlas = ExtResource("2_y25gk")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qncy5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eoqba")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Bullet" type="Area2D"]
+scale = Vector2(0.470255, 0.496395)
+collision_mask = 4
+script = ExtResource("1_mkf8s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0.556766, -0.513636)
+scale = Vector2(0.965994, 5.2512)
+shape = SubResource("RectangleShape2D_l5glv")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(18, 0)
+rotation = 1.57079
+sprite_frames = SubResource("SpriteFrames_qncy5")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.5
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

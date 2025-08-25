@@ -1,0 +1,58 @@
+[gd_scene load_steps=7 format=3 uid="uid://bikakmtfr88h5"]
+
+[ext_resource type="Script" uid="uid://c77t8cpkq6lcm" path="res://scripts/explonemy.gd" id="1_5wdks"]
+[ext_resource type="Texture2D" uid="uid://w320hkjdv48a" path="res://assets/Characters/enemies-spritesheet.png" id="2_evwid"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ueaa6"]
+atlas = ExtResource("2_evwid")
+region = Rect2(40, 220, 20, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6s4t1"]
+atlas = ExtResource("2_evwid")
+region = Rect2(60, 220, 20, 20)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_c4w8v"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ueaa6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6s4t1")
+}],
+"loop": true,
+"name": &"running",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xwavj"]
+radius = 3.99931
+height = 17.1198
+
+[node name="slimenemy" type="CharacterBody2D" groups=["enemy"]]
+collision_layer = 4
+motion_mode = 1
+wall_min_slide_angle = 0.0
+script = ExtResource("1_5wdks")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_c4w8v")
+animation = &"running"
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
+
+[node name="NavTimer" type="Timer" parent="."]
+wait_time = 0.5
+autostart = true
+
+[node name="KillTimer" type="Timer" parent="."]
+wait_time = 0.5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 3)
+rotation = 3.13632
+scale = Vector2(1.06676, 0.740463)
+shape = SubResource("CapsuleShape2D_xwavj")
+
+[connection signal="timeout" from="NavTimer" to="." method="_on_nav_timer_timeout"]
+[connection signal="timeout" from="KillTimer" to="." method="_on_kill_timer_timeout"]
